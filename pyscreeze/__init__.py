@@ -622,7 +622,7 @@ def _screenshot_linux(imageFilename=None, region=None):
     # on Linux, which is necessary to have screenshots work with Wayland
     # (the replacement for x11.) Therefore, for 3.7 and later, PyScreeze
     # uses/requires 9.2.0.
-    elif PILLOW_VERSION >= (9, 2, 0) and GNOMESCREENSHOT_EXISTS:
+    elif PILLOW_VERSION >= (9, 2, 0) and (GNOMESCREENSHOT_EXISTS or SPECTACLE_EXISTS):
         # Pillow doesn't need tmpFilename because it works entirely in memory and doesn't
         # need to save an image file to disk.
         im = ImageGrab.grab()  # use Pillow's grab() for Pillow 9.2.0 and later.
