@@ -9,6 +9,7 @@ import functools
 import os
 import subprocess
 import sys
+import tempfile
 import time
 import errno
 
@@ -559,7 +560,7 @@ def _screenshot_osx(imageFilename=None, region=None):
         # is when Pillow supported ImageGrab.grab() on macOS. (It may have
         # supported it earlier than 6.2.1, but I haven't tested it.)
         if imageFilename is None:
-            tmpFilename = 'screenshot%s.png' % (datetime.datetime.now().strftime('%Y-%m%d_%H-%M-%S-%f'))
+            tmpFilename = os.path.join(tempfile.gettempdir(), 'screenshot%s.png' % (datetime.datetime.now().strftime('%Y-%m%d_%H-%M-%S-%f')))
         else:
             tmpFilename = imageFilename
         subprocess.call(['screencapture', '-x', tmpFilename])
@@ -593,7 +594,7 @@ def _screenshot_linux(imageFilename=None, region=None):
     """
 
     if imageFilename is None:
-        tmpFilename = '.screenshot%s.png' % (datetime.datetime.now().strftime('%Y-%m%d_%H-%M-%S-%f'))
+        tmpFilename = os.path.join(tempfile.gettempdir(), '.screenshot%s.png' % (datetime.datetime.now().strftime('%Y-%m%d_%H-%M-%S-%f')))
     else:
         tmpFilename = imageFilename
 
